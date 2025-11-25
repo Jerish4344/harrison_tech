@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}HarrisoN Tech - Innovative Technology Solutions{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-background">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+    
+    <div class="container">
+        <div class="hero-content" data-aos="fade-up">
+            <div class="hero-badge" data-aos="fade-down" data-aos-delay="100">
+                <span class="badge-dot"></span>
+                <span>Welcome to the Future of Technology</span>
+            </div>
+            
+            <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+                Transform Your Business with
+                <span class="gradient-text">Cutting-Edge</span>
+                <span class="highlight-text">Technology</span>
+            </h1>
+            
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="300">
+                We deliver innovative digital solutions that drive growth, enhance efficiency, 
+                and position your business at the forefront of technological advancement.
+            </p>
+            
+            <div class="hero-cta" data-aos="fade-up" data-aos-delay="400">
+                <a href="{% url 'contact' %}" class="btn btn-primary btn-large">
+                    <span>Start Your Project</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="{% url 'projects' %}" class="btn btn-outline btn-large">
+                    <span>View Our Work</span>
+                </a>
+            </div>
+            
+            <div class="hero-stats" data-aos="fade-up" data-aos-delay="500">
+                {% for stat in statistics %}
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="{{ stat.icon }}"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">{{ stat.value }}{{ stat.suffix }}</h3>
+                        <p class="stat-label">{{ stat.title }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="scroll-indicator">
+        <div class="mouse">
+            <div class="wheel"></div>
+        </div>
+        <div class="arrow-down">
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section" id="services">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">What We Do</span>
+            <h2 class="section-title">Our <span class="gradient-text">Services</span></h2>
+            <p class="section-subtitle">
+                Comprehensive technology solutions tailored to your business needs
+            </p>
+        </div>
+        
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:100 }}">
+                <div class="service-icon">
+                    <i class="{{ service.icon }}"></i>
+                </div>
+                <h3 class="service-title">{{ service.title }}</h3>
+                <p class="service-description">{{ service.description }}</p>
+                <a href="{% url 'services' %}" class="service-link">
+                    <span>Learn More</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <div class="service-bg"></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section class="projects-section" id="projects">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">Portfolio</span>
+            <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+            <p class="section-subtitle">
+                Showcasing our best work and successful client collaborations
+            </p>
+        </div>
+        
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0|add:100 }}">
+                <div class="project-image">
+                    {% if project.image %}
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                    {% else %}
+                        <div class="project-placeholder">
+                            <i class="fas fa-image"></i>
+                        </div>
+                    {% endif %}
+                    <div class="project-overlay">
+                        <div class="project-info">
+                            <span class="project-category">{{ project.category }}</span>
+                            <h3 class="project-title">{{ project.title }}</h3>
+                            <p class="project-description">{{ project.description|truncatewords:15 }}</p>
+                            {% if project.project_url %}
+                            <a href="{{ project.project_url }}" target="_blank" class="btn btn-primary btn-small">
+                                View Project <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center" data-aos="fade-up">
+            <a href="{% url 'projects' %}" class="btn btn-outline btn-large">
+                View All Projects <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section" id="testimonials">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">Testimonials</span>
+            <h2 class="section-title">What Our <span class="gradient-text">Clients Say</span></h2>
+            <p class="section-subtitle">
+                Don't just take our word for it - hear from our satisfied clients
+            </p>
+        </div>
+        
+        <div class="testimonials-grid">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:100 }}">
+                <div class="testimonial-rating">
+                    {% for i in "12345"|make_list %}
+                        {% if forloop.counter <= testimonial.rating %}
+                            <i class="fas fa-star"></i>
+                        {% else %}
+                            <i class="far fa-star"></i>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <p class="testimonial-content">"{{ testimonial.content }}"</p>
+                <div class="testimonial-author">
+                    <div class="author-image">
+                        {% if testimonial.image %}
+                            <img src="{{ testimonial.image.url }}" alt="{{ testimonial.client_name }}">
+                        {% else %}
+                            <i class="fas fa-user"></i>
+                        {% endif %}
+                    </div>
+                    <div class="author-info">
+                        <h4 class="author-name">{{ testimonial.client_name }}</h4>
+                        <p class="author-position">{{ testimonial.position }} at {{ testimonial.company }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content" data-aos="zoom-in">
+            <h2 class="cta-title">Ready to Start Your Next Project?</h2>
+            <p class="cta-subtitle">Let's collaborate and bring your vision to life</p>
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-large">
+                Get In Touch <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

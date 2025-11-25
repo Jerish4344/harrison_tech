@@ -1,0 +1,246 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Services - HarrisoN Tech{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="hero-background">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+    </div>
+    <div class="container">
+        <div class="page-header-content" data-aos="fade-up">
+            <span class="section-badge">What We Offer</span>
+            <h1 class="page-title">Our <span class="gradient-text">Services</span></h1>
+            <p class="page-subtitle">Comprehensive technology solutions designed to transform your business and drive innovation.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-detail-section">
+    <div class="container">
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card-detail" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:100 }}">
+                <div class="service-icon-large">
+                    <i class="{{ service.icon }}"></i>
+                </div>
+                <h3 class="service-title">{{ service.title }}</h3>
+                <p class="service-description-full">{{ service.description }}</p>
+                
+                <div class="service-features">
+                    <h4>Key Features:</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Industry-leading solutions</li>
+                        <li><i class="fas fa-check"></i> Expert team support</li>
+                        <li><i class="fas fa-check"></i> Scalable architecture</li>
+                        <li><i class="fas fa-check"></i> Ongoing maintenance</li>
+                    </ul>
+                </div>
+                
+                <a href="{% url 'contact' %}" class="btn btn-outline">
+                    <span>Get Started</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Process Section -->
+<section class="process-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">Our Process</span>
+            <h2 class="section-title">How We <span class="gradient-text">Work</span></h2>
+            <p class="section-subtitle">A streamlined approach to deliver exceptional results</p>
+        </div>
+        
+        <div class="process-timeline">
+            <div class="process-step" data-aos="fade-right" data-aos-delay="100">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h3>Discovery & Planning</h3>
+                    <p>We analyze your requirements and create a comprehensive project roadmap.</p>
+                </div>
+            </div>
+            
+            <div class="process-step" data-aos="fade-left" data-aos-delay="200">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h3>Design & Development</h3>
+                    <p>Our team brings your vision to life with cutting-edge technology.</p>
+                </div>
+            </div>
+            
+            <div class="process-step" data-aos="fade-right" data-aos-delay="300">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h3>Testing & Quality Assurance</h3>
+                    <p>Rigorous testing ensures flawless performance and user experience.</p>
+                </div>
+            </div>
+            
+            <div class="process-step" data-aos="fade-left" data-aos-delay="400">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h3>Launch & Support</h3>
+                    <p>We deploy your solution and provide ongoing support for success.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.page-header {
+    padding: 180px 0 100px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.page-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.page-title {
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 900;
+    margin-bottom: 20px;
+    font-family: var(--font-display);
+}
+
+.page-subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.services-detail-section {
+    padding: 80px 0;
+}
+
+.service-card-detail {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--card-radius);
+    padding: 50px;
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+}
+
+.service-card-detail:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-color);
+    box-shadow: 0 25px 60px rgba(102, 126, 234, 0.3);
+}
+
+.service-icon-large {
+    width: 90px;
+    height: 90px;
+    border-radius: 20px;
+    background: var(--primary-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.service-description-full {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.service-features {
+    margin: 30px 0;
+}
+
+.service-features h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.service-features ul {
+    list-style: none;
+    padding: 0;
+}
+
+.service-features li {
+    padding: 10px 0;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.service-features li i {
+    color: var(--success-color);
+    font-size: 14px;
+}
+
+.process-section {
+    background: var(--dark-surface);
+    padding: 100px 0;
+}
+
+.process-timeline {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.process-step {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 50px;
+    align-items: center;
+}
+
+.step-number {
+    font-size: 72px;
+    font-weight: 900;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: var(--font-display);
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.step-content h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.step-content p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+    .process-step {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .service-card-detail {
+        padding: 30px;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HarrisoN Tech - Innovative Technology Solutions">
+    <title>{% block title %}HarrisoN Tech - Innovative Technology Solutions{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="tech-logo">
+                <span class="letter">H</span>
+                <span class="letter">T</span>
+            </div>
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="{% url 'home' %}" class="logo">
+                    {% if company_info.logo %}
+                        <img src="{{ company_info.logo.url }}" alt="HarrisoN Tech">
+                    {% else %}
+                        <span class="logo-text">
+                            <span class="logo-highlight">Harrison</span><span class="logo-tech">Tech</span>
+                        </span>
+                    {% endif %}
+                </a>
+                
+                <div class="nav-menu" id="navMenu">
+                    <ul class="nav-links">
+                        <li><a href="{% url 'home' %}" class="nav-link {% if request.path == '/' %}active{% endif %}">Home</a></li>
+                        <li><a href="{% url 'about' %}" class="nav-link {% if 'about' in request.path %}active{% endif %}">About</a></li>
+                        <li><a href="{% url 'services' %}" class="nav-link {% if 'services' in request.path %}active{% endif %}">Services</a></li>
+                        <li><a href="{% url 'projects' %}" class="nav-link {% if 'projects' in request.path %}active{% endif %}">Projects</a></li>
+                        <li><a href="{% url 'contact' %}" class="nav-link {% if 'contact' in request.path %}active{% endif %}">Contact</a></li>
+                    </ul>
+                    <a href="{% url 'contact' %}" class="btn btn-primary nav-cta">Get Started</a>
+                </div>
+                
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        {% if messages %}
+            <div class="messages-container">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                        <button class="alert-close">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        {% if company_info.logo %}
+                            <img src="{{ company_info.logo.url }}" alt="HarrisoN Tech">
+                        {% else %}
+                            <span class="logo-text">
+                                <span class="logo-highlight">Harrison</span><span class="logo-tech">Tech</span>
+                            </span>
+                        {% endif %}
+                    </div>
+                    <p class="footer-desc">
+                        {% if company_info %}{{ company_info.description|truncatewords:20 }}{% else %}
+                        Innovative technology solutions for modern businesses. We transform ideas into reality.
+                        {% endif %}
+                    </p>
+                    <div class="social-links">
+                        {% if company_info %}
+                            {% if company_info.facebook %}<a href="{{ company_info.facebook }}" target="_blank"><i class="fab fa-facebook-f"></i></a>{% endif %}
+                            {% if company_info.twitter %}<a href="{{ company_info.twitter }}" target="_blank"><i class="fab fa-twitter"></i></a>{% endif %}
+                            {% if company_info.linkedin %}<a href="{{ company_info.linkedin }}" target="_blank"><i class="fab fa-linkedin-in"></i></a>{% endif %}
+                            {% if company_info.instagram %}<a href="{{ company_info.instagram }}" target="_blank"><i class="fab fa-instagram"></i></a>{% endif %}
+                            {% if company_info.github %}<a href="{{ company_info.github }}" target="_blank"><i class="fab fa-github"></i></a>{% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'about' %}">About Us</a></li>
+                        <li><a href="{% url 'services' %}">Services</a></li>
+                        <li><a href="{% url 'projects' %}">Projects</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'services' %}">Web Development</a></li>
+                        <li><a href="{% url 'services' %}">Mobile Apps</a></li>
+                        <li><a href="{% url 'services' %}">Cloud Solutions</a></li>
+                        <li><a href="{% url 'services' %}">AI & ML</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get the latest updates and news.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        {% csrf_token %}
+                        <input type="email" name="email" placeholder="Your email" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <div id="newsletterMessage"></div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 HarrisoN Tech. All rights reserved.</p>
+                <p>Crafted with <i class="fas fa-heart"></i> by HarrisoN Tech</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
